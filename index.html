@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIKE CLOTHINGS • Premium Nigerian Fashion</title>
+    <script src="https://kit.fontawesome.com/4b2f8e6f3c.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary-pink: #ff1493;
+            --dark: #1a1a1a;
+            --light: #f8f8f8;
+            --gold: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary-pink);
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-pink);
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            color: white;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 1.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            background: var(--primary-pink);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(255,20,147,0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,20,147,0.4);
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .section-header p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .product-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            background: white;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 420px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .product-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-info {
+            color: white;
+        }
+        
+        .product-info h3 {
+            font-size: 1.5rem;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-pink);
+        }
+        
+        .about {
+            background: var(--light);
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.2rem;
+        }
+        
+        .about-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+        }
+        
+        .gallery {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .gallery-item {
+            height: 380px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .testimonial {
+            background: #fff;
+            padding: 4rem 2rem;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: #ddd;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .responsive-img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Additional premium touches */
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                
+                <div>
+                    <span style="font-size: 1.8rem; letter-spacing: -2px;">ANIKE</span>
+                    <span style="font-size: 1.1rem; color: #555;">CLOTHINGS</span>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Stories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div>
+                <button onclick="window.location.href='#shop'" class="cta-button" style="padding: 0.7rem 1.8rem; font-size: 1rem;">
+                    <i class="fas fa-shopping-bag"></i> Shop Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star" style="color: #ffd700;"></i>
+                <span style="font-weight: 600;">LUXURY NIGERIAN FASHION</span>
+            </div>
+            
+            <div class="tagline">...we make you standout</div>
+            <h1>ANIKE<br>CLOTHINGS</h1>
+            <p class="subtitle">Exquisite Nigerian corsets, breathtaking wedding gowns &amp; enchanting kids ball gowns crafted with love in Nigeria.</p>
+            
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button onclick="document.getElementById('collections').scrollIntoView({ behavior: 'smooth' })" class="cta-button">
+                    Explore Collections
+                </button>
+                <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="cta-button btn-outline">
+                    Book a Fitting
+                </button>
+            </div>
+            
+            <div style="margin-top: 4rem; display: flex; gap: 3rem; flex-wrap: wrap;">
+                <div>
+                    <h4 style="font-size: 2.2rem; margin: 0;">500+</h4>
+                    <p style="opacity: 0.8;">Happy Clients</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 2.2rem; margin: 0;">50+</h4>
+                    <p style="opacity: 0.8;">Custom Designs</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 2.2rem; margin: 0;">100%</h4>
+                    <p style="opacity: 0.8;">Handcrafted</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating elements -->
+        <div style="position: absolute; bottom: 10%; right: 10%; background: rgba(255,255,255,0.15); padding: 1rem 2rem; border-radius: 20px; backdrop-filter: blur(12px); text-align: center;">
+            <i class="fas fa-heart" style="color: #ff1493; font-size: 2rem;"></i>
+            <p style="margin-top: 0.5rem; font-weight: 500;">Made with ❤️ in Nigeria</p>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section id="collections">
+        <div class="section-header">
+            <h2>Signature Collections</h2>
+            <p>Discover our handpicked premium pieces inspired by Nigerian heritage and modern elegance.</p>
+        </div>
+        
+        <div class="products-grid">
+            <!-- Corset Dresses -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('b.png')">
+                    <div class="product-overlay">
+                        <div class="product-info">
+                            <h3>Corset Silhouettes</h3>
+                            <p style="margin: 8px 0;">Sculpted waists. Timeless beauty.</p>
+                            <span class="price">₦185,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 1.5rem; text-align: center;">
+                    <button onclick="alert('Added to wishlist! ✨')" style="background: none; border: 2px solid var(--primary-pink); color: var(--primary-pink); padding: 12px 32px; border-radius: 50px; font-weight: 600; cursor: pointer;">Add to Wishlist</button>
+                </div>
+            </div>
+            
+            <!-- Wedding Gowns -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('c.png')">
+                    <div class="product-overlay">
+                        <div class="product-info">
+                            <h3>Bridal Couture</h3>
+                            <p style="margin: 8px 0;">Dreamy wedding gowns for your big day</p>
+                            <span class="price">₦450,000+</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 1.5rem; text-align: center;">
+                    <button onclick="alert('Added to wishlist! ✨')" style="background: none; border: 2px solid var(--primary-pink); color: var(--primary-pink); padding: 12px 32px; border-radius: 50px; font-weight: 600; cursor: pointer;">Add to Wishlist</button>
+                </div>
+            </div>
+            
+            <!-- Kids Ball Gowns -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('h.png')">
+                    <div class="product-overlay">
+                        <div class="product-info">
+                            <h3>Princess Ball Gowns</h3>
+                            <p style="margin: 8px 0;">For your little queens</p>
+                            <span class="price">₦95,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 1.5rem; text-align: center;">
+                    <button onclick="alert('Added to wishlist! ✨')" style="background: none; border: 2px solid var(--primary-pink); color: var(--primary-pink); padding: 12px 32px; border-radius: 50px; font-weight: 600; cursor: pointer;">Add to Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div>
+                <img src="https://picsum.photos/id/870/800/900" alt="Anike Clothings Atelier" class="responsive-img" style="border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+            </div>
+            <div class="about-text">
+                <h2>Crafted with Heritage,<br>Designed for the Future</h2>
+                <p style="margin-bottom: 1.5rem;">At Anike Clothings, we blend traditional Nigerian craftsmanship with contemporary luxury. Every corset, gown and ball dress is meticulously tailored by skilled artisans in Osogbo using premium fabrics sourced globally and locally.</p>
+                <p style="margin-bottom: 2rem;">Our mission is simple: to make every woman and child feel confident, elegant and uniquely themselves.</p>
+                
+                <div style="display: flex; gap: 2rem; margin-top: 3rem;">
+                    <div>
+                        <i class="fas fa-scissors" style="font-size: 3rem; color: var(--primary-pink);"></i>
+                        <h4 style="margin-top: 1rem;">Bespoke Tailoring</h4>
+                    </div>
+                    <div>
+                        <i class="fas fa-leaf" style="font-size: 3rem; color: var(--primary-pink);"></i>
+                        <h4 style="margin-top: 1rem;">Sustainable Luxury</h4>
+                    </div>
+                </div>
+                
+                <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="cta-button" style="margin-top: 3rem;">
+                    Visit Our Atelier in Osogbo 
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="section-header" style="color: white;">
+            <h2 style="color: white;">Moments of Elegance</h2>
+            <p>Real women, real celebrations wearing Anike Clothings</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://picsum.photos/id/1011/600/800" alt="Nigerian Corset">
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/id/133/600/800" alt="Wedding Gown">
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/id/201/600/800" alt="Kids Ball Gown">
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/id/1005/600/800" alt="Fashion Portrait">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonial" id="testimonials">
+        <div class="section-header">
+            <h2>What Our Queens Say</h2>
+        </div>
+        
+        <div class="testimonial-slider">
+            <div style="font-size: 1.4rem; font-style: italic; margin-bottom: 2rem;">
+                “My wedding dress from Anike was beyond my wildest dreams. The attention to detail, the perfect fit... I felt like royalty!”
+            </div>
+            <p style="font-weight: 600;">— komolafe opeyemi , Bride, lagos</p>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div style="background: linear-gradient(135deg, #ff1493, #c71585); color: white; padding: 4rem 2rem; text-align: center;">
+        <h2 style="font-size: 2.8rem; margin-bottom: 1rem;">Ready to Stand Out?</h2>
+        <p style="font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem;">Let us create something extraordinary for you.</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="cta-button" style="background: white; color: var(--primary-pink); font-size: 1.3rem; padding: 1.2rem 3.5rem;">
+            Start Your Custom Order
+        </button>
+    </div>
+
+    <!-- CONTACT / FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div>
+                <div class="logo" style="color: white; margin-bottom: 1.5rem;">
+                    <img src="https://via.placeholder.com/70x70/ff1493/ffffff?text=AC" alt="Logo" style="height: 55px; margin-right: 10px; border-radius: 50%;">
+                    ANIKE CLOTHINGS
+                </div>
+                <p style="max-width: 280px;">Premium Nigerian fashion house specializing in corsets, wedding couture and children's luxury wear.</p>
+            </div>
+            
+            <div>
+                <h4 style="margin-bottom: 1.5rem; color: white;">Quick Links</h4>
+                <ul style="list-style: none; line-height: 2.2;">
+                    <li><a href="#" style="color: #ddd; text-decoration: none;">Shop All</a></li>
+                    <li><a href="#" style="color: #ddd; text-decoration: none;">Custom Orders</a></li>
+                    <li><a href="#" style="color: #ddd; text-decoration: none;">Size Guide</a></li>
+                    <li><a href="#" style="color: #ddd; text-decoration: none;">Our Story</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 style="margin-bottom: 1.5rem; color: white;">Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Osun Osogbo, Nigeria</p>
+              
+                <p>
+    <i class="fas fa-phone"></i>
+    <a href="https://wa.me/2348104315868" target="_blank">
+        +234 810 431 5868
+    </a>
+</p>
+
+<p>
+    <i class="fas fa-envelope"></i>
+    <a href="mailto:Anikeclothings2@gmail.com">
+        Anikeclothings2@gmail.com
+    </a>
+</p>
+                <div style="margin-top: 2rem;">
+                    <a href="#" style="color: white; margin-right: 1rem; font-size: 1.6rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: white; margin-right: 1rem; font-size: 1.6rem;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #444; font-size: 0.9rem;">
+            © 2026 Anike Clothings. All Rights Reserved. • Handcrafted with pride in Nigeria
+        </div>
+    </footer>
+
+    <script>
+        // Simple JS for interactivity
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+        
+        // Mobile menu simulation
+        console.log('%c✅ Anike Clothings Premium Landing Page Loaded Successfully!', 'color: #ff1493; font-size: 16px; font-weight: bold;');
+        
+        // Fake cart notification
+        function addToCart() {
+            const notif = document.createElement('div');
+            notif.style.position = 'fixed';
+            notif.style.bottom = '30px';
+            notif.style.right = '30px';
+            notif.style.background = '#ff1493';
+            notif.style.color = 'white';
+            notif.style.padding = '1rem 1.5rem';
+            notif.style.borderRadius = '12px';
+            notif.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
+            notif.innerHTML = '🎉 Added to cart!';
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.style.transition = 'all 0.4s';
+                notif.style.opacity = '0';
+                notif.style.transform = 'translateY(20px)';
+                setTimeout(() => notif.remove(), 500);
+            }, 2200);
+        }
+        
+        // Keyboard shortcut hint
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== "INPUT") {
+                alert("💡 Try exploring our collections or contact us for custom designs!");
+            }
+        });
+    </script>
+</body>
+</html>
