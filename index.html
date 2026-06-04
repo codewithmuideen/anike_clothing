@@ -3,635 +3,1249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANIKE CLOTHINGS | Quality Nigerian Fashion, Clothing & Accessories</title>
-    <link rel="shortcut icon" href="./img/favicon.png" type="image/x-icon">
-    <script src="https://kit.fontawesome.com/4b2f8e6f3c.js" crossorigin="anonymous"></script>
+    <title>Anike Clothing — Premium Nigerian Fashion</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
-        
+        /* ═══════════════════════════
+           DESIGN TOKENS
+        ═══════════════════════════ */
         :root {
-            --primary-pink: #ff1493;
-            --dark: #1a1a1a;
-            --light: #f8f8f8;
-            --gold: #d4af37;
+            --brand:        #ff1493;
+            --brand-dk:     #c71585;
+            --brand-lt:     #ff6bc1;
+            --dark:         #0c0c0c;
+            --dark2:        #141414;
+            --cream:        #faf7f4;
+            --ivory:        #fffdf9;
+            --text:         #2a2a2a;
+            --muted:        #6a6a6a;
+            --border:       rgba(255,20,147,.14);
+            --glow:         rgba(255,20,147,.28);
+            --ease:         all .45s cubic-bezier(.4,0,.2,1);
+            --serif:        'Playfair Display', Georgia, serif;
+            --elegant:      'Cormorant Garamond', Georgia, serif;
+            --sans:         'Inter', system-ui, -apple-system, sans-serif;
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+
+        /* ═══════════════════════════
+           RESET & BASE
+        ═══════════════════════════ */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; scroll-padding-top:76px; font-size:16px; }
         body {
-            font-family: 'Inter', system_ui, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
+            font-family:var(--sans); color:var(--text); background:var(--ivory);
+            overflow-x:hidden; line-height:1.7; -webkit-font-smoothing:antialiased;
         }
-        
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
+        img { display:block; max-width:100%; height:auto; }
+        a { text-decoration:none; color:inherit; }
+        button { cursor:pointer; font-family:var(--sans); border:none; background:none; }
+        ul { list-style:none; }
+        h1,h2,h3,h4 { font-family:var(--serif); }
+
+        /* ═══════════════════════════
+           SCROLL REVEAL
+        ═══════════════════════════ */
+        .reveal {
+            opacity:0; transform:translateY(32px);
+            transition:opacity .7s ease, transform .7s ease;
         }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            font-weight: 700;
-            color: var(--primary-pink);
+        .reveal.from-left  { transform:translateX(-32px); }
+        .reveal.from-right { transform:translateX(32px); }
+        .reveal.visible    { opacity:1; transform:none; }
+        .reveal.d1 { transition-delay:.1s; }
+        .reveal.d2 { transition-delay:.2s; }
+        .reveal.d3 { transition-delay:.3s; }
+        .reveal.d4 { transition-delay:.4s; }
+
+        /* ═══════════════════════════
+           SECTION LABEL
+        ═══════════════════════════ */
+        .lbl {
+            display:inline-flex; align-items:center; gap:.55rem;
+            font-size:.68rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase;
+            color:var(--brand); margin-bottom:.9rem;
         }
-        
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid #eee;
+        .lbl::before,.lbl::after {
+            content:''; display:inline-block; width:22px; height:1px; background:var(--brand);
         }
-        
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+
+        /* ═══════════════════════════
+           BUTTONS
+        ═══════════════════════════ */
+        .btn-pink {
+            display:inline-flex; align-items:center; gap:.55rem;
+            padding:.95rem 2.4rem; background:var(--brand); color:#fff; border-radius:50px;
+            font-weight:700; font-size:.86rem; letter-spacing:.06em; text-transform:uppercase;
+            transition:var(--ease); box-shadow:0 8px 28px var(--glow);
         }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
+        .btn-pink:hover {
+            background:var(--brand-dk); transform:translateY(-3px); box-shadow:0 14px 36px var(--glow);
         }
-        
+        .btn-ghost {
+            display:inline-flex; align-items:center; gap:.55rem;
+            padding:.95rem 2.4rem; background:transparent; color:#fff;
+            border:1.5px solid rgba(255,255,255,.55); border-radius:50px;
+            font-weight:600; font-size:.86rem; letter-spacing:.06em; text-transform:uppercase;
+            transition:var(--ease); backdrop-filter:blur(8px);
+        }
+        .btn-ghost:hover {
+            background:#fff; color:var(--dark); border-color:#fff; transform:translateY(-3px);
+        }
+        .btn-white {
+            display:inline-flex; align-items:center; gap:.65rem;
+            padding:1.05rem 2.8rem; background:#fff; color:var(--brand); border-radius:50px;
+            font-weight:700; font-size:.93rem; letter-spacing:.06em; text-transform:uppercase;
+            transition:var(--ease); box-shadow:0 10px 38px rgba(0,0,0,.14);
+        }
+        .btn-white:hover {
+            transform:translateY(-4px); box-shadow:0 20px 48px rgba(0,0,0,.18);
+        }
+
+        /* ═══════════════════════════
+           NAVBAR
+        ═══════════════════════════ */
+        .nav {
+            position:fixed; top:0; left:0; right:0; z-index:900;
+            transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+        }
+        .nav.solid {
+            background:rgba(255,255,255,.97);
+            backdrop-filter:blur(24px);
+            box-shadow:0 1px 40px rgba(0,0,0,.07);
+        }
+        .nav-inner {
+            max-width:1400px; margin:0 auto; padding:.6rem 2rem;
+            display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+        }
+        .nav.solid .nav-inner { padding:.4rem 2rem; }
+
+        /* Logo */
+        .nav-logo { display:flex; align-items:center; flex-shrink:0; }
+        .nav-logo img { height:96px; width:auto; object-fit:contain; transition:height .35s ease; }
+        .nav.solid .nav-logo img { height:78px; }
+        .nav-logo-text { display:none; }
+
+        /* Links */
+        .nav-links { display:flex; align-items:center; gap:1.7rem; }
         .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 500;
-            transition: color 0.3s;
+            font-size:.8rem; font-weight:500; letter-spacing:.07em; text-transform:uppercase;
+            position:relative; transition:color .3s;
         }
-        
-        .nav-links a:hover {
-            color: var(--primary-pink);
+        .nav-links a::after {
+            content:''; position:absolute; bottom:-4px; left:0;
+            width:0; height:1.5px; background:var(--brand); transition:width .3s;
         }
-        
+        .nav-links a:hover::after,.nav-links a.active::after { width:100%; }
+        .nav.solid  .nav-links a       { color:var(--text); }
+        .nav:not(.solid) .nav-links a  { color:rgba(255,255,255,.88); }
+        .nav-links a:hover             { color:var(--brand); }
+
+        .nav-cta {
+            display:inline-flex; align-items:center; gap:.5rem;
+            padding:.62rem 1.5rem; background:var(--brand); color:#fff; border-radius:50px;
+            font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+            transition:var(--ease); box-shadow:0 4px 18px var(--glow); flex-shrink:0;
+        }
+        .nav-cta:hover { background:var(--brand-dk); transform:translateY(-2px); box-shadow:0 8px 28px var(--glow); }
+
+        /* Hamburger */
+        .burger { display:none; flex-direction:column; gap:5px; padding:8px; }
+        .burger span {
+            display:block; width:24px; height:2px; border-radius:2px;
+            transition:var(--ease); transform-origin:center;
+        }
+        .nav.solid .burger span        { background:var(--dark); }
+        .nav:not(.solid) .burger span  { background:#fff; }
+        .burger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+        .burger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .burger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+        /* Mobile overlay menu */
+        .mob-nav {
+            position:fixed; inset:0; z-index:899; background:#fff;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2rem;
+            opacity:0; transform:translateX(100%);
+            transition:opacity .38s ease, transform .38s cubic-bezier(.4,0,.2,1);
+            pointer-events:none;
+        }
+        .mob-nav.open { opacity:1; transform:none; pointer-events:all; }
+        .mob-close {
+            position:absolute; top:1.4rem; right:1.4rem;
+            font-size:1.6rem; color:var(--dark); cursor:pointer; padding:.4rem;
+        }
+        .mob-nav a.mob-link {
+            font-family:var(--serif); font-size:1.85rem; font-weight:700;
+            color:var(--dark); transition:color .3s;
+        }
+        .mob-nav a.mob-link:hover { color:var(--brand); }
+        .mob-wa {
+            display:inline-flex; align-items:center; gap:.65rem;
+            padding:.88rem 2.2rem; background:#25D366; color:#fff; border-radius:50px;
+            font-weight:700; font-size:.9rem; margin-top:.5rem; transition:var(--ease);
+        }
+        .mob-wa:hover { background:#1da851; transform:scale(1.04); }
+
+        /* ═══════════════════════════
+           FLOATING WHATSAPP
+        ═══════════════════════════ */
+        .wa-float {
+            position:fixed; bottom:2rem; right:1.8rem; z-index:850;
+            display:flex; align-items:center; gap:.7rem;
+        }
+        .wa-float-lbl {
+            background:#fff; padding:.45rem 1rem; border-radius:50px;
+            font-size:.78rem; font-weight:600; color:var(--dark);
+            box-shadow:0 4px 18px rgba(0,0,0,.1);
+            opacity:0; transform:translateX(8px);
+            transition:var(--ease); white-space:nowrap;
+        }
+        .wa-float:hover .wa-float-lbl { opacity:1; transform:none; }
+        .wa-circle {
+            position:relative; width:56px; height:56px;
+            background:#25D366; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 6px 24px rgba(37,211,102,.42);
+            animation:wa-bob 3s ease-in-out infinite;
+        }
+        .wa-circle:hover { animation:none; transform:scale(1.1); }
+        .wa-circle i { font-size:1.5rem; color:#fff; position:relative; z-index:1; }
+        .wa-ring {
+            position:absolute; inset:0; border-radius:50%;
+            background:#25D366; animation:wa-pulse 2.2s ease-out infinite;
+        }
+        @keyframes wa-bob   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes wa-pulse { 0%{transform:scale(1);opacity:.55} 100%{transform:scale(2);opacity:0} }
+
+        /* ═══════════════════════════
+           HERO
+        ═══════════════════════════ */
         .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
-            display: flex;
-            align-items: center;
-            position: relative;
+            position:relative; height:100vh; min-height:640px;
+            display:flex; align-items:flex-start; overflow:hidden;
         }
-        
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            color: white;
-            z-index: 2;
+        .hero-slides { position:absolute; inset:0; }
+        .hero-slide {
+            position:absolute; inset:0;
+            background-size:cover; background-position:center top;
+            opacity:0; transition:opacity 1.4s ease;
         }
-        
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255,255,255,0.2);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            backdrop-filter: blur(10px);
-            margin-bottom: 1.5rem;
+        .hero-slide.on { opacity:1; }
+        .hero-slide::after {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(
+                135deg,
+                rgba(5,5,5,.7) 0%,
+                rgba(5,5,5,.35) 55%,
+                rgba(255,20,147,.07) 100%
+            );
         }
-        
-        .tagline {
-            font-size: 1.1rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            opacity: 0.9;
+        .hero-body {
+            position:relative; z-index:2;
+            max-width:1400px; margin:0 auto;
+            padding:136px 2rem 3rem;
+            width:100%;
         }
-        
+        .hero-pill {
+            display:inline-flex; align-items:center; gap:.6rem;
+            background:rgba(255,255,255,.1); backdrop-filter:blur(14px);
+            border:1px solid rgba(255,255,255,.2); padding:.48rem 1.2rem; border-radius:50px;
+            color:#fff; font-size:.74rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+            margin-bottom:1.4rem;
+        }
+        .blink { width:6px; height:6px; background:var(--brand); border-radius:50%; animation:blink 1.6s ease infinite; }
+        @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.55;transform:scale(1.7)} }
+
         .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            color: white;
+            font-size:clamp(3rem,6.5vw,5.8rem); color:#fff; line-height:.96;
+            font-weight:900; letter-spacing:-.02em; margin-bottom:.5rem;
         }
-        
-        .hero .subtitle {
-            font-size: 1.5rem;
-            max-width: 600px;
-            margin-bottom: 2.5rem;
-            opacity: 0.95;
+        .hero h1 em { font-style:italic; color:var(--brand-lt); }
+        .hero-tag {
+            font-family:var(--elegant); font-size:clamp(1.05rem,2.5vw,1.5rem);
+            color:rgba(255,255,255,.78); font-style:italic; margin-bottom:1.8rem;
         }
-        
-        .cta-button {
-            background: var(--primary-pink);
-            color: white;
-            padding: 1rem 3rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 10px 30px rgba(255,20,147,0.3);
+        .hero-desc {
+            font-size:1rem; color:rgba(255,255,255,.75); max-width:450px;
+            margin-bottom:2.2rem; line-height:1.85;
         }
-        
-        .cta-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(255,20,147,0.4);
+        .hero-btns { display:flex; gap:.9rem; flex-wrap:wrap; margin-bottom:3.5rem; }
+
+        .hero-stats { display:flex; gap:2.8rem; flex-wrap:wrap; }
+        .hstat-n {
+            font-family:var(--serif); font-size:2rem; font-weight:700; color:#fff; line-height:1;
         }
-        
-        section {
-            padding: 100px 0;
+        .hstat-l { font-size:.76rem; color:rgba(255,255,255,.62); letter-spacing:.05em; }
+
+        .slide-dots {
+            position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+            display:flex; gap:.5rem; z-index:3;
         }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
+        .sdot {
+            width:8px; height:8px; border-radius:50%;
+            background:rgba(255,255,255,.38); cursor:pointer;
+            transition:all .3s; border:none;
         }
-        
-        .section-header h2 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
+        .sdot.on { width:28px; border-radius:4px; background:var(--brand); }
+
+        /* ═══════════════════════════
+           MARQUEE
+        ═══════════════════════════ */
+        .marquee { background:var(--brand); padding:.78rem 0; overflow:hidden; white-space:nowrap; }
+        .marquee-track { display:inline-flex; animation:tick 22s linear infinite; }
+        .marquee-track span {
+            font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+            color:#fff; padding:0 2rem;
         }
-        
-        .section-header p {
-            max-width: 600px;
-            margin: 0 auto;
-            color: #666;
-            font-size: 1.2rem;
+        .marquee-track span::before { content:'✦'; margin-right:2rem; opacity:.55; }
+        @keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+        /* ═══════════════════════════
+           SECTION COMMON
+        ═══════════════════════════ */
+        section { padding:96px 0; }
+        .container { max-width:1400px; margin:0 auto; padding:0 2rem; }
+        .sec-head { text-align:center; margin-bottom:3.5rem; }
+        .sec-title {
+            font-size:clamp(1.85rem,4vw,3rem); line-height:1.14;
+            color:var(--dark); margin-bottom:.8rem;
         }
-        
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
+        .sec-sub { font-size:.98rem; color:var(--muted); max-width:520px; margin:0 auto; }
+
+        /* ═══════════════════════════
+           SHOP SECTION
+        ═══════════════════════════ */
+        #shop { background:var(--cream); }
+
+        .filters {
+            display:flex; justify-content:center; gap:.65rem; flex-wrap:wrap; margin-bottom:2.8rem;
         }
-        
-        .product-card {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.4s ease;
-            background: white;
+        .flt {
+            padding:.52rem 1.4rem; border-radius:50px;
+            font-size:.76rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+            border:1.5px solid rgba(255,20,147,.18); background:#fff; color:var(--muted);
+            transition:var(--ease);
         }
-        
-        .product-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        .flt:hover,.flt.on {
+            background:var(--brand); color:#fff; border-color:var(--brand);
+            transform:translateY(-2px); box-shadow:0 6px 18px var(--glow);
         }
-        
-        .product-img {
-            height: 420px;
-            background-size: cover;
-            background-position: center;
-            position: relative;
+
+        .pgrid {
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:1.4rem;
         }
-        
-        .product-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.7));
-            display: flex;
-            align-items: flex-end;
-            padding: 2rem;
-            opacity: 0;
-            transition: opacity 0.3s;
+
+        .pcard {
+            background:#fff; border-radius:18px; overflow:hidden;
+            box-shadow:0 3px 18px rgba(0,0,0,.065); transition:var(--ease);
         }
-        
-        .product-card:hover .product-overlay {
-            opacity: 1;
+        .pcard:hover {
+            transform:translateY(-10px);
+            box-shadow:0 22px 50px rgba(0,0,0,.1);
         }
-        
-        .product-info {
-            color: white;
+
+        .pimg { position:relative; height:370px; overflow:hidden; }
+        .pimg img {
+            width:100%; height:100%; object-fit:cover; object-position:center top;
+            transition:transform .7s cubic-bezier(.4,0,.2,1);
         }
-        
-        .product-info h3 {
-            font-size: 1.5rem;
+        .pcard:hover .pimg img { transform:scale(1.09); }
+
+        .pbadge {
+            position:absolute; top:.85rem; left:.85rem; z-index:2;
+            background:var(--brand); color:#fff;
+            font-size:.6rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+            padding:.26rem .75rem; border-radius:50px;
         }
-        
-        .price {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary-pink);
+        .pbadge.gold { background:linear-gradient(135deg,#c9a84c,#e8c96a); color:#fff; }
+
+        .povlay {
+            position:absolute; inset:0; z-index:1;
+            background:linear-gradient(to bottom, transparent 32%, rgba(0,0,0,.74) 100%);
+            display:flex; flex-direction:column; justify-content:flex-end; padding:1.3rem;
+            opacity:0; transition:opacity .38s ease;
         }
-        
-        .about {
-            background: var(--light);
+        .pcard:hover .povlay { opacity:1; }
+
+        .wa-order {
+            display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+            width:100%; padding:.8rem; background:#25D366; color:#fff; border-radius:50px;
+            font-weight:700; font-size:.84rem; transform:translateY(14px); opacity:0;
+            transition:var(--ease); border:none; cursor:pointer;
         }
-        
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            align-items: center;
+        .pcard:hover .wa-order { opacity:1; transform:none; transition-delay:.04s; }
+        .wa-order:hover { background:#1da851; transform:scale(1.03) !important; }
+
+        .pbody { padding:1.2rem 1.4rem; }
+        .pcat  { font-size:.66rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--brand); margin-bottom:.3rem; }
+        .ptitle { font-family:var(--serif); font-size:1.08rem; color:var(--dark); margin-bottom:.9rem; }
+        .pfoot { display:block; }
+
+        .wa-sm {
+            display:flex; align-items:center; justify-content:center; gap:.5rem;
+            width:100%; padding:.72rem 1rem; background:#25D366; color:#fff; border-radius:50px;
+            font-size:.82rem; font-weight:700; transition:var(--ease); letter-spacing:.03em;
         }
-        
-        .about-text {
-            font-size: 1.2rem;
+        .wa-sm:hover { background:#1da851; transform:translateY(-2px); box-shadow:0 6px 20px rgba(37,211,102,.4); }
+
+        /* ═══════════════════════════
+           ABOUT
+        ═══════════════════════════ */
+        #about { background:var(--ivory); }
+        .about-wrap { display:grid; grid-template-columns:1fr 1fr; gap:5.5rem; align-items:center; }
+        .about-imgs { position:relative; padding:0 3rem 3rem 0; }
+        .about-main { border-radius:22px; overflow:hidden; box-shadow:0 28px 56px rgba(0,0,0,.1); }
+        .about-main img { width:100%; height:560px; object-fit:cover; object-position:center top; }
+        .about-float {
+            position:absolute; bottom:-2.5rem; right:0;
+            width:185px; border-radius:18px; overflow:hidden;
+            border:4px solid #fff; box-shadow:0 18px 44px rgba(0,0,0,.13);
         }
-        
-        .about-text h2 {
-            font-size: 2.8rem;
-            margin-bottom: 2rem;
+        .about-float img { width:100%; height:205px; object-fit:cover; }
+        .about-accent {
+            position:absolute; top:-1.2rem; left:-1.2rem;
+            width:70px; height:70px; background:var(--brand); border-radius:50%; opacity:.1;
         }
-        
-        .gallery {
-            background: var(--dark);
-            color: white;
+        .about-txt .sec-title { text-align:left; }
+        .about-txt p { color:var(--muted); font-size:.98rem; margin-bottom:1.4rem; line-height:1.85; }
+        .feats { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:2.2rem 0; }
+        .feat  { display:flex; align-items:flex-start; gap:.85rem; }
+        .feat-ico {
+            width:42px; height:42px; flex-shrink:0;
+            background:linear-gradient(135deg,var(--brand),var(--brand-dk));
+            border-radius:11px; display:flex; align-items:center; justify-content:center;
         }
-        
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
+        .feat-ico i  { color:#fff; font-size:.92rem; }
+        .feat-txt h4 { font-family:var(--sans); font-size:.86rem; font-weight:700; color:var(--dark); margin-bottom:.15rem; }
+        .feat-txt p  { font-size:.78rem; color:var(--muted); margin:0; }
+
+        /* ═══════════════════════════
+           GALLERY
+        ═══════════════════════════ */
+        #gallery { background:var(--dark2); }
+        #gallery .sec-title { color:#fff; }
+        #gallery .lbl { color:var(--brand-lt); }
+        #gallery .lbl::before,#gallery .lbl::after { background:var(--brand-lt); }
+        #gallery .sec-sub { color:rgba(255,255,255,.52); }
+
+        .gmask {
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            grid-auto-rows:290px;
+            gap:1rem;
         }
-        
-        .gallery-item {
-            height: 380px;
-            border-radius: 16px;
-            overflow: hidden;
-            position: relative;
+        .gitem { border-radius:14px; overflow:hidden; position:relative; cursor:pointer; }
+        .gitem.tall { grid-row:span 2; }
+        .gitem.wide { grid-column:span 2; }
+        .gitem img { width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.4,0,.2,1); }
+        .gitem:hover img { transform:scale(1.09); }
+        .govlay {
+            position:absolute; inset:0;
+            background:linear-gradient(to bottom, transparent 32%, rgba(0,0,0,.74) 100%);
+            display:flex; flex-direction:column; justify-content:flex-end; padding:1.3rem;
+            opacity:0; transition:opacity .38s ease;
         }
-        
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
+        .gitem:hover .govlay { opacity:1; }
+        .govlay-in { transform:translateY(10px); transition:transform .38s ease; }
+        .gitem:hover .govlay-in { transform:none; }
+        .govlay p { font-family:var(--serif); font-size:1.04rem; color:#fff; font-weight:600; }
+        .gwa {
+            display:inline-flex; align-items:center; gap:.42rem; margin-top:.55rem;
+            padding:.42rem 1.05rem; background:#25D366; color:#fff; border-radius:50px;
+            font-size:.76rem; font-weight:600; transition:var(--ease);
         }
-        
-        .gallery-item:hover img {
-            transform: scale(1.1);
+        .gwa:hover { background:#1da851; transform:scale(1.05); }
+
+        /* ═══════════════════════════
+           TESTIMONIALS
+        ═══════════════════════════ */
+        #testimonials { background:var(--cream); }
+        .tgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem; }
+        .tcard {
+            background:#fff; border-radius:18px; padding:2.2rem;
+            box-shadow:0 3px 20px rgba(0,0,0,.065); position:relative; transition:var(--ease);
         }
-        
-        .testimonial {
-            background: #fff;
-            padding: 4rem 2rem;
+        .tcard:hover { transform:translateY(-5px); box-shadow:0 14px 44px rgba(0,0,0,.09); }
+        .tcard::before {
+            content:'\201C'; position:absolute; top:1.2rem; right:1.8rem;
+            font-family:var(--serif); font-size:5rem; color:var(--brand); opacity:.1; line-height:1;
         }
-        
-        .testimonial-slider {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
+        .stars { color:#f59e0b; font-size:.82rem; margin-bottom:.85rem; }
+        .ttext { font-size:.92rem; color:var(--text); font-style:italic; line-height:1.8; margin-bottom:1.4rem; }
+        .tauthor { display:flex; align-items:center; gap:.72rem; }
+        .tavatar {
+            width:42px; height:42px; border-radius:50%; flex-shrink:0;
+            background:linear-gradient(135deg,var(--brand),var(--brand-dk));
+            display:flex; align-items:center; justify-content:center;
+            color:#fff; font-weight:700; font-size:.92rem;
         }
-        
-        .footer {
-            background: var(--dark);
-            color: #ddd;
-            padding: 80px 0 30px;
+        .tname { font-family:var(--sans); font-size:.86rem; font-weight:700; color:var(--dark); }
+        .tloc  { font-size:.74rem; color:var(--muted); }
+
+        /* ═══════════════════════════
+           CTA BANNER
+        ═══════════════════════════ */
+        .cta-strip {
+            background:linear-gradient(135deg,var(--brand-dk) 0%,var(--brand) 55%,#ff6b9d 100%);
+            padding:92px 2rem; text-align:center; position:relative; overflow:hidden;
         }
-        
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
+        .cta-strip::before {
+            content:''; position:absolute; inset:0;
+            background-image:radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+            background-size:28px 28px;
         }
-        
-        .responsive-img {
-            max-width: 100%;
-            height: auto;
+        .cta-strip > div { position:relative; z-index:1; }
+        .cta-strip h2 { font-size:clamp(1.9rem,5vw,3.8rem); color:#fff; margin-bottom:.9rem; }
+        .cta-strip p  { font-size:1.08rem; color:rgba(255,255,255,.82); max-width:560px; margin:0 auto 2.2rem; }
+
+        /* ═══════════════════════════
+           FOOTER
+        ═══════════════════════════ */
+        #contact { background:var(--dark); padding:80px 0 0; }
+        .fgrid {
+            display:grid; grid-template-columns:2fr 1fr 1fr 1.6fr;
+            gap:3.5rem; margin-bottom:3.5rem;
         }
-        
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .hero h1 {
-                font-size: 3.5rem;
-            }
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
+        .fbrand img { height:50px; margin-bottom:1rem; }
+        .fbrand p   { font-size:.85rem; color:rgba(255,255,255,.48); line-height:1.8; max-width:265px; }
+        .fsocial { display:flex; gap:.65rem; margin-top:1.4rem; }
+        .fsocial a {
+            width:38px; height:38px; background:rgba(255,255,255,.07); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            color:rgba(255,255,255,.6); font-size:.88rem; transition:var(--ease);
         }
-        
-        /* Smooth scroll */
-        html {
-            scroll-behavior: smooth;
+        .fsocial a:hover { background:var(--brand); color:#fff; transform:translateY(-3px); }
+        .fcol h4 {
+            font-family:var(--sans); font-size:.72rem; font-weight:700;
+            letter-spacing:.18em; text-transform:uppercase; color:#fff; margin-bottom:1.3rem;
         }
-        
-        /* Additional premium touches */
-        .btn-outline {
-            background: transparent;
-            border: 2px solid white;
-            color: white;
+        .fcol ul li { margin-bottom:.65rem; }
+        .fcol ul a  { font-size:.83rem; color:rgba(255,255,255,.48); transition:color .3s; }
+        .fcol ul a:hover { color:var(--brand); }
+        .fci { display:flex; align-items:flex-start; gap:.82rem; margin-bottom:1.05rem; }
+        .fci-ico {
+            width:34px; height:34px; flex-shrink:0;
+            background:rgba(255,20,147,.1); border-radius:8px;
+            display:flex; align-items:center; justify-content:center;
+        }
+        .fci-ico i { color:var(--brand); font-size:.82rem; }
+        .fci a,.fci p { font-size:.83rem; color:rgba(255,255,255,.55); line-height:1.5; transition:color .3s; }
+        .fci a:hover { color:var(--brand); }
+        .f-wa {
+            display:flex; align-items:center; gap:.7rem; margin-top:1.2rem;
+            padding:.82rem 1.4rem; background:#25D366; color:#fff; border-radius:11px;
+            font-weight:700; font-size:.84rem; transition:var(--ease);
+            box-shadow:0 5px 22px rgba(37,211,102,.28);
+        }
+        .f-wa:hover { background:#1da851; transform:translateY(-3px); box-shadow:0 10px 32px rgba(37,211,102,.38); }
+        .fbot {
+            padding:1.8rem 2rem; border-top:1px solid rgba(255,255,255,.07);
+            display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.8rem;
+        }
+        .fbot p { font-size:.78rem; color:rgba(255,255,255,.28); }
+        .fbot span { color:var(--brand); }
+
+        /* ═══════════════════════════
+           LIGHTBOX
+        ═══════════════════════════ */
+        .lbox {
+            display:none; position:fixed; inset:0; z-index:2000;
+            background:rgba(0,0,0,.94); align-items:center; justify-content:center; padding:1rem;
+        }
+        .lbox.open { display:flex; }
+        .lbox img { max-height:90vh; max-width:90vw; border-radius:14px; object-fit:contain; }
+        .lbox-x {
+            position:absolute; top:1.4rem; right:1.4rem;
+            background:rgba(255,255,255,.1); color:#fff;
+            width:46px; height:46px; border-radius:50%; font-size:1.3rem;
+            cursor:pointer; transition:var(--ease); display:flex; align-items:center; justify-content:center;
+        }
+        .lbox-x:hover { background:var(--brand); }
+
+        /* ═══════════════════════════
+           RESPONSIVE — TABLET 1200px
+        ═══════════════════════════ */
+        @media(max-width:1200px) {
+            .pgrid { grid-template-columns:repeat(3,1fr); }
+            .fgrid { grid-template-columns:1fr 1fr; gap:2.5rem; }
+        }
+
+        /* ═══════════════════════════
+           RESPONSIVE — TABLET 1024px
+        ═══════════════════════════ */
+        @media(max-width:1024px) {
+            .tgrid  { grid-template-columns:1fr 1fr; gap:1.5rem; }
+            .gmask  { grid-template-columns:1fr 1fr; }
+            .gitem.wide { grid-column:span 1; }
+            .about-wrap { gap:3.5rem; }
+            .about-float { right:0; bottom:-1.5rem; width:165px; }
+            .about-float img { height:185px; }
+        }
+
+        /* ═══════════════════════════
+           RESPONSIVE — TABLET 900px
+        ═══════════════════════════ */
+        @media(max-width:900px) {
+            .pgrid { grid-template-columns:repeat(2,1fr); gap:1.1rem; }
+            .about-wrap { grid-template-columns:1fr; gap:0; }
+            .about-imgs { padding:0 0 2rem 0; order:1; }
+            .about-txt  { order:2; }
+            .about-float { display:none; }
+            .about-main img { height:420px; }
+        }
+
+        /* ═══════════════════════════
+           RESPONSIVE — MOBILE 768px
+        ═══════════════════════════ */
+        @media(max-width:768px) {
+            .nav-links,.nav-cta { display:none; }
+            .burger { display:flex; }
+            section { padding:68px 0; }
+            .tgrid { grid-template-columns:1fr; }
+            .fgrid { grid-template-columns:1fr; gap:2rem; }
+            .fbot  { flex-direction:column; text-align:center; padding:1.4rem 1.2rem; }
+            .gmask { grid-template-columns:1fr 1fr; }
+            .gitem.tall { grid-row:span 1; }
+            .hero-stats { gap:1.8rem; }
+            .feats { grid-template-columns:1fr; }
+        }
+
+        /* ═══════════════════════════
+           RESPONSIVE — MOBILE 600px
+        ═══════════════════════════ */
+        @media(max-width:600px) {
+            .nav-inner { padding:.5rem 1.1rem; }
+            .nav.solid .nav-inner { padding:.4rem 1.1rem; }
+            .nav-logo img { height:64px; }
+            .nav.solid .nav-logo img { height:54px; }
+            .hero h1   { font-size:clamp(2.7rem,13vw,4.8rem); }
+            .hero-btns { gap:.6rem; }
+            .btn-pink,.btn-ghost { padding:.82rem 1.65rem; font-size:.8rem; }
+            .pgrid  { grid-template-columns:1fr 1fr; gap:.85rem; }
+            .pimg   { height:240px; }
+            .pbody  { padding:1rem 1.1rem; }
+            .ptitle { font-size:1rem; }
+            .gmask  { grid-template-columns:1fr; grid-auto-rows:250px; }
+            .gitem.tall,.gitem.wide { grid-row:span 1; grid-column:span 1; }
+            .hstat-n { font-size:1.6rem; }
+            .container { padding:0 1rem; }
+            .cta-strip { padding:68px 1.2rem; }
+            .about-main img { height:320px; }
+            .hero-stats { gap:1.4rem; }
+        }
+
+        /* ═══════════════════════════
+           RESPONSIVE — MOBILE 400px
+        ═══════════════════════════ */
+        @media(max-width:400px) {
+            .pgrid   { grid-template-columns:1fr; }
+            .filters { gap:.4rem; }
+            .flt     { padding:.46rem 1rem; font-size:.7rem; }
+            .hero-btns { flex-direction:column; }
+            .btn-pink,.btn-ghost { width:100%; justify-content:center; }
         }
     </style>
 </head>
 <body>
-    <!-- NAV -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo">
-                
-                <div>
-                    <span style="font-size: 1.8rem; letter-spacing: -2px;">ANIKE</span>
-                    <span style="font-size: 1.1rem; color: #555;">CLOTHINGS</span>
-                </div>
-            </div>
-            
-            <ul class="nav-links">
-                <li><a href="#collections">Collections</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#testimonials">Stories</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            
-            <div>
-                <button onclick="window.location.href='#shop'" class="cta-button" style="padding: 0.7rem 1.8rem; font-size: 1rem;">
-                    <i class="fas fa-shopping-bag"></i> Shop Now
-                </button>
-            </div>
-        </div>
-    </nav>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <i class="fas fa-star" style="color: #ffd700;"></i>
-                <span style="font-weight: 600;">LUXURY NIGERIAN FASHION</span>
-            </div>
-            
-            <div class="tagline">...we make you standout</div>
-            <h1>ANIKE<br>CLOTHINGS</h1>
-            <p class="subtitle">Exquisite Nigerian corsets, breathtaking wedding gowns &amp; enchanting kids ball gowns crafted with love in Nigeria.</p>
-            
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <button onclick="document.getElementById('collections').scrollIntoView({ behavior: 'smooth' })" class="cta-button">
-                    Explore Collections
-                </button>
-                <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="cta-button btn-outline">
-                    Book a Fitting
-                </button>
-            </div>
-            
-            <div style="margin-top: 4rem; display: flex; gap: 3rem; flex-wrap: wrap;">
-                <div>
-                    <h4 style="font-size: 2.2rem; margin: 0;">500+</h4>
-                    <p style="opacity: 0.8;">Happy Clients</p>
-                </div>
-                <div>
-                    <h4 style="font-size: 2.2rem; margin: 0;">50+</h4>
-                    <p style="opacity: 0.8;">Custom Designs</p>
-                </div>
-                <div>
-                    <h4 style="font-size: 2.2rem; margin: 0;">100%</h4>
-                    <p style="opacity: 0.8;">Handcrafted</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Floating elements -->
-        <div style="position: absolute; bottom: 10%; right: 10%; background: rgba(255,255,255,0.15); padding: 1rem 2rem; border-radius: 20px; backdrop-filter: blur(12px); text-align: center;">
-            <i class="fas fa-heart" style="color: #ff1493; font-size: 2rem;"></i>
-            <p style="margin-top: 0.5rem; font-weight: 500;">Made with ❤️ in Nigeria</p>
-        </div>
-    </section>
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#home" class="nav-logo">
+            <img src="img/logo.png" alt="Anike Clothing Logo">
+        </a>
 
-    <!-- COLLECTIONS -->
-    <section id="collections">
-        <div class="section-header">
-            <h2>Signature Collections</h2>
-            <p>Discover our handpicked premium pieces inspired by Nigerian heritage and modern elegance.</p>
-        </div>
-        
-        <div class="products-grid">
-            <!-- Corset Dresses -->
-            <div class="product-card">
-                <div class="product-img" style="background-image: url('b.png')">
-                    <div class="product-overlay">
-                        <div class="product-info">
-                            <h3>Corset Silhouettes</h3>
-                            <p style="margin: 8px 0;">Sculpted waists. Timeless beauty.</p>
-                            <span class="price">₦185,000</span>
-                        </div>
-                    </div>
-                </div>
-                <div style="padding: 1.5rem; text-align: center;">
-                    <button onclick="alert('Added to wishlist! ✨')" style="background: none; border: 2px solid var(--primary-pink); color: var(--primary-pink); padding: 12px 32px; border-radius: 50px; font-weight: 600; cursor: pointer;">Add to Wishlist</button>
-                </div>
-            </div>
-            
-            <!-- Wedding Gowns -->
-            <div class="product-card">
-                <div class="product-img" style="background-image: url('c.png')">
-                    <div class="product-overlay">
-                        <div class="product-info">
-                            <h3>Bridal Couture</h3>
-                            <p style="margin: 8px 0;">Dreamy wedding gowns for your big day</p>
-                            <span class="price">₦450,000+</span>
-                        </div>
-                    </div>
-                </div>
-                <div style="padding: 1.5rem; text-align: center;">
-                    <button onclick="alert('Added to wishlist! ✨')" style="background: none; border: 2px solid var(--primary-pink); color: var(--primary-pink); padding: 12px 32px; border-radius: 50px; font-weight: 600; cursor: pointer;">Add to Wishlist</button>
-                </div>
-            </div>
-            
-            <!-- Kids Ball Gowns -->
-            <div class="product-card">
-                <div class="product-img" style="background-image: url('h.png')">
-                    <div class="product-overlay">
-                        <div class="product-info">
-                            <h3>Princess Ball Gowns</h3>
-                            <p style="margin: 8px 0;">For your little queens</p>
-                            <span class="price">₦95,000</span>
-                        </div>
-                    </div>
-                </div>
-                <div style="padding: 1.5rem; text-align: center;">
-                    <button onclick="alert('Added to wishlist! ✨')" style="background: none; border: 2px solid var(--primary-pink); color: var(--primary-pink); padding: 12px 32px; border-radius: 50px; font-weight: 600; cursor: pointer;">Add to Wishlist</button>
-                </div>
-            </div>
-        </div>
-    </section>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
 
-    <!-- ABOUT -->
-    <section class="about" id="about">
-        <div class="about-grid">
-            <div>
-                <img src="https://picsum.photos/id/870/800/900" alt="Anike Clothings Atelier" class="responsive-img" style="border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
-            </div>
-            <div class="about-text">
-                <h2>Crafted with Heritage,<br>Designed for the Future</h2>
-                <p style="margin-bottom: 1.5rem;">At Anike Clothings, we blend traditional Nigerian craftsmanship with contemporary luxury. Every corset, gown and ball dress is meticulously tailored by skilled artisans in Osogbo using premium fabrics sourced globally and locally.</p>
-                <p style="margin-bottom: 2rem;">Our mission is simple: to make every woman and child feel confident, elegant and uniquely themselves.</p>
-                
-                <div style="display: flex; gap: 2rem; margin-top: 3rem;">
-                    <div>
-                        <i class="fas fa-scissors" style="font-size: 3rem; color: var(--primary-pink);"></i>
-                        <h4 style="margin-top: 1rem;">Bespoke Tailoring</h4>
-                    </div>
-                    <div>
-                        <i class="fas fa-leaf" style="font-size: 3rem; color: var(--primary-pink);"></i>
-                        <h4 style="margin-top: 1rem;">Sustainable Luxury</h4>
-                    </div>
-                </div>
-                
-                <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="cta-button" style="margin-top: 3rem;">
-                    Visit Our Atelier in Osogbo 
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="gallery" id="gallery">
-        <div class="section-header" style="color: white;">
-            <h2 style="color: white;">Moments of Elegance</h2>
-            <p>Real women, real celebrations wearing Anike Clothings</p>
-        </div>
-        
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="https://picsum.photos/id/1011/600/800" alt="Nigerian Corset">
-            </div>
-            <div class="gallery-item">
-                <img src="https://picsum.photos/id/133/600/800" alt="Wedding Gown">
-            </div>
-            <div class="gallery-item">
-                <img src="https://picsum.photos/id/201/600/800" alt="Kids Ball Gown">
-            </div>
-            <div class="gallery-item">
-                <img src="https://picsum.photos/id/1005/600/800" alt="Fashion Portrait">
-            </div>
-        </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="testimonial" id="testimonials">
-        <div class="section-header">
-            <h2>What Our Queens Say</h2>
-        </div>
-        
-        <div class="testimonial-slider">
-            <div style="font-size: 1.4rem; font-style: italic; margin-bottom: 2rem;">
-                “My wedding dress from Anike was beyond my wildest dreams. The attention to detail, the perfect fit... I felt like royalty!”
-            </div>
-            <p style="font-weight: 600;">— komolafe opeyemi , Bride, lagos</p>
-        </div>
-    </section>
-
-    <!-- CTA BANNER -->
-    <div style="background: linear-gradient(135deg, #ff1493, #c71585); color: white; padding: 4rem 2rem; text-align: center;">
-        <h2 style="font-size: 2.8rem; margin-bottom: 1rem;">Ready to Stand Out?</h2>
-        <p style="font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem;">Let us create something extraordinary for you.</p>
-        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" class="cta-button" style="background: white; color: var(--primary-pink); font-size: 1.3rem; padding: 1.2rem 3.5rem;">
-            Start Your Custom Order
+        <a href="https://wa.me/2348104315868?text=Hi%20Anike%20Clothing!%20I%27d%20like%20to%20place%20an%20order." target="_blank" class="nav-cta">
+            <i class="fab fa-whatsapp"></i> Order Now
+        </a>
+        <button class="burger" id="burger" aria-label="Open menu">
+            <span></span><span></span><span></span>
         </button>
     </div>
+</nav>
 
-    <!-- CONTACT / FOOTER -->
-    <footer class="footer" id="contact">
-        <div class="footer-content">
-            <div>
-                <div class="logo" style="color: white; margin-bottom: 1.5rem;">
-                    <img src="https://via.placeholder.com/70x70/ff1493/ffffff?text=AC" alt="Logo" style="height: 55px; margin-right: 10px; border-radius: 50%;">
-                    ANIKE CLOTHINGS
+<!-- Mobile Nav Overlay -->
+<nav class="mob-nav" id="mobNav" aria-hidden="true">
+    <button class="mob-close" id="mobClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
+    <a href="#home"         class="mob-link">Home</a>
+    <a href="#shop"         class="mob-link">Shop</a>
+    <a href="#about"        class="mob-link">About</a>
+    <a href="#gallery"      class="mob-link">Gallery</a>
+    <a href="#testimonials" class="mob-link">Reviews</a>
+    <a href="#contact"      class="mob-link">Contact</a>
+    <a href="https://wa.me/2348104315868?text=Hi%20Anike%20Clothing!%20I%27d%20like%20to%20place%20an%20order." target="_blank" class="mob-wa">
+        <i class="fab fa-whatsapp"></i> Order via WhatsApp
+    </a>
+</nav>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/2348104315868?text=Hi%20Anike%20Clothing!%20I%27d%20like%20to%20place%20an%20order." target="_blank" class="wa-float" aria-label="Order on WhatsApp">
+    <span class="wa-float-lbl">Order on WhatsApp</span>
+    <div class="wa-circle">
+        <div class="wa-ring"></div>
+        <i class="fab fa-whatsapp"></i>
+    </div>
+</a>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero" id="home">
+    <div class="hero-slides">
+        <div class="hero-slide on" style="background-image:url('img/IMG_4797.PNG')"></div>
+        <div class="hero-slide"    style="background-image:url('img/IMG_4799.PNG')"></div>
+        <div class="hero-slide"    style="background-image:url('img/IMG_5607.PNG')"></div>
+    </div>
+ themselves
+    <div class="hero-body">
+        <!-- <div class="hero-pill"><span class="blink"></span> Premium Nigerian Fashion</div> -->
+        <h1>ANIKE<br><em>Clothing</em></h1>
+        <p class="hero-tag">...we make you stand out</p>
+        <p class="hero-desc">Exquisite corsets, breathtaking wedding gowns &amp; enchanting kids ball gowns - handcrafted with love in Osogbo, Nigeria.</p>
+        <div class="hero-btns">
+            <a href="#shop" class="btn-pink"><i class="fas fa-shopping-bag"></i> Shop Collection</a>
+            <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20book%20a%20fitting%20at%20Anike%20Clothing." target="_blank" class="btn-ghost"><i class="fab fa-whatsapp"></i> Book a Fitting</a>
+        </div>
+        <div class="hero-stats">
+            <div><div class="hstat-n">500+</div><div class="hstat-l">Happy Clients</div></div>
+            <div><div class="hstat-n">50+</div><div class="hstat-l">Custom Designs</div></div>
+            <div><div class="hstat-n">100%</div><div class="hstat-l">Handcrafted</div></div>
+        </div>
+        <br><br><br>
+    </div>
+
+    <div class="slide-dots">
+        <button class="sdot on" onclick="goSlide(0)" aria-label="Slide 1"></button>
+        <button class="sdot"    onclick="goSlide(1)" aria-label="Slide 2"></button>
+        <button class="sdot"    onclick="goSlide(2)" aria-label="Slide 3"></button>
+    </div>
+</section>
+
+<!-- Marquee strip -->
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        <span>Corsets</span><span>Bridal Couture</span><span>Ball Gowns</span><span>Evening Wear</span><span>Custom Designs</span><span>Kids Wear</span><span>Bespoke Tailoring</span><span>Made in Nigeria</span>
+        <span>Corsets</span><span>Bridal Couture</span><span>Ball Gowns</span><span>Evening Wear</span><span>Custom Designs</span><span>Kids Wear</span><span>Bespoke Tailoring</span><span>Made in Nigeria</span>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SHOP — ALL PRODUCTS
+══════════════════════════════════ -->
+<section id="shop">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="lbl">Our Collection</span>
+            <h2 class="sec-title">Shop All Products</h2>
+            <p class="sec-sub">Each piece is handcrafted to order. Tap <strong style="color:var(--brand);">Order</strong> on any item to place your bespoke order via WhatsApp.</p>
+        </div>
+
+        <div class="filters reveal d1">
+            <button class="flt on" data-f="all">All Pieces</button>
+            <button class="flt" data-f="corset">Corsets</button>
+            <button class="flt" data-f="bridal">Bridal</button>
+            <button class="flt" data-f="gown">Gowns</button>
+            <button class="flt" data-f="kids">Kids</button>
+        </div>
+
+        <div class="pgrid">
+
+            <div class="pcard reveal d1" data-cat="corset">
+                <div class="pimg">
+                    <span class="pbadge">Bestseller</span>
+                    <img src="img/b.png" alt="Sculpted Corset Silhouette" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Sculpted%20Corset%20Silhouette%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
                 </div>
-                <p style="max-width: 280px;">Premium Nigerian fashion house specializing in corsets, wedding couture and children's luxury wear.</p>
+                <div class="pbody">
+                    <p class="pcat">Corsets</p>
+                    <h3 class="ptitle">Sculpted Corset Silhouette</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Sculpted%20Corset%20Silhouette." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
             </div>
-            
-            <div>
-                <h4 style="margin-bottom: 1.5rem; color: white;">Quick Links</h4>
-                <ul style="list-style: none; line-height: 2.2;">
-                    <li><a href="#" style="color: #ddd; text-decoration: none;">Shop All</a></li>
-                    <li><a href="#" style="color: #ddd; text-decoration: none;">Custom Orders</a></li>
-                    <li><a href="#" style="color: #ddd; text-decoration: none;">Size Guide</a></li>
-                    <li><a href="#" style="color: #ddd; text-decoration: none;">Our Story</a></li>
+
+            <div class="pcard reveal d2" data-cat="bridal">
+                <div class="pimg">
+                    <span class="pbadge">Featured</span>
+                    <img src="img/c.png" alt="Bridal Couture Gown" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Bridal%20Couture%20Gown%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <div class="pbody">
+                    <p class="pcat">Bridal</p>
+                    <h3 class="ptitle">Bridal Couture Gown</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Bridal%20Couture%20Gown." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pcard reveal d3" data-cat="kids">
+                <div class="pimg">
+                    <img src="img/h.png" alt="Princess Ball Gown" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20a%20Princess%20Ball%20Gown%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <div class="pbody">
+                    <p class="pcat">Kids</p>
+                    <h3 class="ptitle">Princess Ball Gown</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20a%20Princess%20Ball%20Gown." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pcard reveal d4" data-cat="gown">
+                <div class="pimg">
+                    <span class="pbadge">New</span>
+                    <img src="img/a.jpeg" alt="Statement Occasion Dress" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Statement%20Occasion%20Dress%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <div class="pbody">
+                    <p class="pcat">Gowns</p>
+                    <h3 class="ptitle">Statement Occasion Dress</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Statement%20Occasion%20Dress." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pcard reveal d1" data-cat="gown">
+                <div class="pimg">
+                    <img src="img/e.png" alt="Luxury Evening Gown" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Luxury%20Evening%20Gown%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <div class="pbody">
+                    <p class="pcat">Gowns</p>
+                    <h3 class="ptitle">Luxury Evening Gown</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Luxury%20Evening%20Gown." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pcard reveal d2" data-cat="bridal">
+                <div class="pimg">
+                    <img src="img/f.png" alt="Ivory Luxury Gown" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Ivory%20Luxury%20Gown%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <div class="pbody">
+                    <p class="pcat">Bridal</p>
+                    <h3 class="ptitle">Ivory Luxury Gown</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20the%20Ivory%20Luxury%20Gown." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pcard reveal d3" data-cat="corset">
+                <div class="pimg">
+                    <span class="pbadge">Popular</span>
+                    <img src="img/i.png" alt="Custom Couture Piece" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20a%20Custom%20Couture%20piece%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <div class="pbody">
+                    <p class="pcat">Corsets</p>
+                    <h3 class="ptitle">Custom Couture Piece</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20a%20Custom%20Couture%20piece." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pcard reveal d4" data-cat="gown">
+                <div class="pimg">
+                    <img src="img/IMG_3457.PNG" alt="Special Collection Piece" loading="lazy">
+                    <div class="povlay">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20a%20Special%20Collection%20piece%20from%20Anike%20Clothing." target="_blank" class="wa-order"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <div class="pbody">
+                    <p class="pcat">Gowns</p>
+                    <h3 class="ptitle">Special Collection Piece</h3>
+                    <div class="pfoot">
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20order%20a%20Special%20Collection%20piece." target="_blank" class="wa-sm"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about">
+    <div class="container">
+        <div class="about-wrap">
+            <div class="about-imgs reveal from-left">
+                <div class="about-accent"></div>
+                <div class="about-main">
+                    <img src="img/IMG_4801.PNG" alt="Anike Clothing Atelier">
+                </div>
+                <div class="about-float">
+                    <img src="img/IMG_4800.PNG" alt="Craftsmanship detail">
+                </div>
+            </div>
+            <div class="about-txt reveal from-right">
+                <span class="lbl">Our Story</span>
+                <h2 class="sec-title" style="text-align:left;">Crafted with Heritage,<br>Designed for the Future</h2>
+                <p>At Anike Clothing, we blend traditional Nigerian craftsmanship with contemporary luxury. Every corset, gown and ball dress is meticulously tailored by skilled artisans in Osogbo using premium fabrics sourced globally and locally.</p>
+                <p>Our mission is simple: to make every woman and child feel confident, elegant and uniquely themselves - from bridal couture to children's ball gowns, every stitch tells a story.</p>
+                <div class="feats">
+                    <div class="feat">
+                        <div class="feat-ico"><i class="fas fa-scissors"></i></div>
+                        <div class="feat-txt"><h4>Bespoke Tailoring</h4><p>Custom-fit every time</p></div>
+                    </div>
+                    <div class="feat">
+                        <div class="feat-ico"><i class="fas fa-gem"></i></div>
+                        <div class="feat-txt"><h4>Premium Fabrics</h4><p>Sourced globally &amp; locally</p></div>
+                    </div>
+                    <div class="feat">
+                        <div class="feat-ico"><i class="fas fa-heart"></i></div>
+                        <div class="feat-txt"><h4>Made with Love</h4><p>Handcrafted in Nigeria</p></div>
+                    </div>
+                    <div class="feat">
+                        <div class="feat-ico"><i class="fas fa-star"></i></div>
+                        <div class="feat-txt"><h4>500+ Happy Clients</h4><p>Trusted across Nigeria</p></div>
+                    </div>
+                </div>
+                <a href="https://wa.me/2348104315868?text=Hi!%20I%27d%20like%20to%20visit%20the%20Anike%20Clothing%20atelier%20in%20Osogbo." target="_blank" class="btn-pink" style="display:inline-flex;">
+                    <i class="fab fa-whatsapp"></i> Visit Our Atelier in Osogbo
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     GALLERY
+══════════════════════════════════ -->
+<section id="gallery">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="lbl">Gallery</span>
+            <h2 class="sec-title">Moments of Elegance</h2>
+            <p class="sec-sub">Real celebrations, real stories — all dressed by Anike Clothing. Click any image to view.</p>
+        </div>
+
+        <div class="gmask reveal">
+
+            <div class="gitem tall">
+                <img src="img/IMG_4797.PNG" alt="Signature Gown">
+                <div class="govlay">
+                    <div class="govlay-in">
+                        <p>Signature Gown</p>
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%20love%20this%20look%20from%20the%20gallery%20and%20want%20to%20order." target="_blank" class="gwa"><i class="fab fa-whatsapp"></i> Order This Look</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gitem">
+                <img src="img/IMG_4798.PNG" alt="Bridal Look">
+                <div class="govlay">
+                    <div class="govlay-in">
+                        <p>Bridal Look</p>
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%20love%20this%20look%20from%20the%20gallery%20and%20want%20to%20order." target="_blank" class="gwa"><i class="fab fa-whatsapp"></i> Order This Look</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gitem">
+                <img src="img/IMG_4799.PNG" alt="Evening Gown">
+                <div class="govlay">
+                    <div class="govlay-in">
+                        <p>Evening Gown</p>
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%20love%20this%20look%20from%20the%20gallery%20and%20want%20to%20order." target="_blank" class="gwa"><i class="fab fa-whatsapp"></i> Order This Look</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gitem wide">
+                <img src="img/IMG_4800.PNG" alt="Couture Masterpiece">
+                <div class="govlay">
+                    <div class="govlay-in">
+                        <p>Couture Masterpiece</p>
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%20love%20this%20look%20from%20the%20gallery%20and%20want%20to%20order." target="_blank" class="gwa"><i class="fab fa-whatsapp"></i> Order This Look</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gitem">
+                <img src="img/IMG_4801.PNG" alt="Special Edition">
+                <div class="govlay">
+                    <div class="govlay-in">
+                        <p>Special Edition</p>
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%20love%20this%20look%20from%20the%20gallery%20and%20want%20to%20order." target="_blank" class="gwa"><i class="fab fa-whatsapp"></i> Order This Look</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gitem">
+                <img src="img/IMG_5607.PNG" alt="Premium Look">
+                <div class="govlay">
+                    <div class="govlay-in">
+                        <p>Premium Look</p>
+                        <a href="https://wa.me/2348104315868?text=Hi!%20I%20love%20this%20look%20from%20the%20gallery%20and%20want%20to%20order." target="_blank" class="gwa"><i class="fab fa-whatsapp"></i> Order This Look</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════ -->
+<section id="testimonials">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="lbl">Client Stories</span>
+            <h2 class="sec-title">What Our Queens Say</h2>
+            <p class="sec-sub">Real words from real Anike Clothing clients across Nigeria.</p>
+        </div>
+        <div class="tgrid">
+            <div class="tcard reveal d1">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="ttext">"My wedding dress from Anike was beyond my wildest dreams. The attention to detail, the perfect fit — I felt like absolute royalty on my special day!"</p>
+                <div class="tauthor">
+                    <div class="tavatar">K</div>
+                    <div><p class="tname">Komolafe Opeyemi</p><p class="tloc">Bride · Lagos</p></div>
+                </div>
+            </div>
+            <div class="tcard reveal d2">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="ttext">"Ordered a corset and the quality is simply top-notch! Delivery was prompt and everyone kept asking where I got it. Will order again — stunning work!"</p>
+                <div class="tauthor">
+                    <div class="tavatar">A</div>
+                    <div><p class="tname">Adunola Fashola</p><p class="tloc">Customer · Abuja</p></div>
+                </div>
+            </div>
+            <div class="tcard reveal d3">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="ttext">"Got a princess ball gown for my daughter's birthday — she looked like a true princess. Anike Clothing never disappoints! The craftsmanship is incredible."</p>
+                <div class="tauthor">
+                    <div class="tavatar">T</div>
+                    <div><p class="tname">Tunde Bakare</p><p class="tloc">Parent · Ibadan</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CTA BANNER
+══════════════════════════════════ -->
+<div class="cta-strip">
+    <div>
+        <h2>Ready to Stand Out?</h2>
+        <p>Let us create something extraordinary just for you. Place your bespoke order via WhatsApp today.</p>
+        <a href="https://wa.me/2348104315868?text=Hi%20Anike%20Clothing!%20I%27m%20ready%20to%20start%20my%20custom%20order." target="_blank" class="btn-white">
+            <i class="fab fa-whatsapp"></i> Start Your Custom Order
+        </a>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════
+     FOOTER / CONTACT
+══════════════════════════════════ -->
+<footer id="contact">
+    <div class="container">
+        <div class="fgrid">
+            <div class="fbrand">
+                <img src="img/logo.png" alt="Anike Clothing">
+                <p>Premium Nigerian fashion house specialising in corsets, wedding couture and children's luxury wear. Handcrafted with pride in Osogbo, Nigeria.</p>
+                <div class="fsocial">
+                    <a href="#"                                              aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/2348104315868" target="_blank"   aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"                                              aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"                                              aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="fcol">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop All</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
                 </ul>
             </div>
-            
-            <div>
-                <h4 style="margin-bottom: 1.5rem; color: white;">Contact Us</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Osun Osogbo, Nigeria</p>
-              
-                <p>
-    <i class="fas fa-phone"></i>
-    <a href="https://wa.me/2348104315868" target="_blank">
-        +234 810 431 5868
-    </a>
-</p>
 
-<p>
-    <i class="fas fa-envelope"></i>
-    <a href="mailto:Anikeclothings2@gmail.com">
-        Anikeclothings2@gmail.com
-    </a>
-</p>
-                <div style="margin-top: 2rem;">
-                    <a href="#" style="color: white; margin-right: 1rem; font-size: 1.6rem;"><i class="fab fa-instagram"></i></a>
-                    <a href="#" style="color: white; margin-right: 1rem; font-size: 1.6rem;"><i class="fab fa-whatsapp"></i></a>
+            <div class="fcol">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="#shop">Corsets</a></li>
+                    <li><a href="#shop">Bridal Couture</a></li>
+                    <li><a href="#shop">Ball Gowns</a></li>
+                    <li><a href="#shop">Kids Wear</a></li>
+                    <li><a href="#shop">Custom Orders</a></li>
+                </ul>
+            </div>
+
+            <div class="fcol">
+                <h4>Contact Us</h4>
+                <div class="fci">
+                    <div class="fci-ico"><i class="fas fa-map-marker-alt"></i></div>
+                    <p>Osun Osogbo, Nigeria</p>
                 </div>
+                <div class="fci">
+                    <div class="fci-ico"><i class="fas fa-phone"></i></div>
+                    <a href="tel:+2348104315868">+234 810 431 5868</a>
+                </div>
+                <div class="fci">
+                    <div class="fci-ico"><i class="fas fa-envelope"></i></div>
+                    <a href="mailto:Anikeclothings2@gmail.com">Anikeclothings2@gmail.com</a>
+                </div>
+                <a href="https://wa.me/2348104315868?text=Hi%20Anike%20Clothing!%20I%27d%20like%20to%20place%20an%20order." target="_blank" class="f-wa">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
             </div>
         </div>
-        
-        <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #444; font-size: 0.9rem;">
-            © 2026 Anike Clothings. All Rights Reserved. • Handcrafted with pride in Nigeria
-        </div>
-    </footer>
+    </div>
+    <div class="fbot">
+        <p>© 2026 <span>Anike Clothing</span>. All Rights Reserved. Handcrafted with pride in Nigeria.</p>
+        <p>Made with <span>♥</span> in Osogbo</p>
+    </div>
+</footer>
 
-    <script>
-        // Simple JS for interactivity
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 100) {
-                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
-            } else {
-                nav.style.boxShadow = 'none';
+<!-- Lightbox -->
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lbox-x" id="lboxX" aria-label="Close"><i class="fas fa-times"></i></button>
+    <img src="" alt="" id="lboxImg">
+</div>
+
+<script>
+    // ── NAV ──
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('solid', window.scrollY > 55);
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+
+    // ── MOBILE MENU ──
+    const burger  = document.getElementById('burger');
+    const mobNav  = document.getElementById('mobNav');
+    const mobClose= document.getElementById('mobClose');
+    function openMob(){
+        burger.classList.add('open');
+        mobNav.classList.add('open');
+        mobNav.setAttribute('aria-hidden','false');
+        document.body.style.overflow='hidden';
+    }
+    function closeMob(){
+        burger.classList.remove('open');
+        mobNav.classList.remove('open');
+        mobNav.setAttribute('aria-hidden','true');
+        document.body.style.overflow='';
+    }
+    burger.addEventListener('click', () => mobNav.classList.contains('open') ? closeMob() : openMob());
+    mobClose.addEventListener('click', closeMob);
+    document.querySelectorAll('.mob-link').forEach(a => a.addEventListener('click', closeMob));
+
+    // ── HERO SLIDESHOW ──
+    const slides = document.querySelectorAll('.hero-slide');
+    const sdots  = document.querySelectorAll('.sdot');
+    let cur = 0, timer;
+    function goSlide(n){
+        slides[cur].classList.remove('on');
+        sdots[cur].classList.remove('on');
+        cur = (n + slides.length) % slides.length;
+        slides[cur].classList.add('on');
+        sdots[cur].classList.add('on');
+        clearInterval(timer);
+        timer = setInterval(() => goSlide(cur + 1), 5200);
+    }
+    timer = setInterval(() => goSlide(cur + 1), 5200);
+
+    // ── SCROLL REVEAL ──
+    const ro = new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, {threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    // ── PRODUCT FILTER ──
+    document.querySelectorAll('.flt').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.flt').forEach(b => b.classList.remove('on'));
+            btn.classList.add('on');
+            const f = btn.dataset.f;
+            document.querySelectorAll('.pcard').forEach(c => {
+                const show = f === 'all' || c.dataset.cat === f;
+                c.style.display = show ? '' : 'none';
+            });
+        });
+    });
+
+    // ── GALLERY LIGHTBOX ──
+    const lbox    = document.getElementById('lbox');
+    const lboxImg = document.getElementById('lboxImg');
+    const lboxX   = document.getElementById('lboxX');
+
+    document.querySelectorAll('.gitem').forEach(item => {
+        item.addEventListener('click', e => {
+            if(e.target.closest('.gwa')) return;
+            const img = item.querySelector('img');
+            lboxImg.src = img.src;
+            lboxImg.alt = img.alt;
+            lbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    const closeLbox = () => { lbox.classList.remove('open'); document.body.style.overflow = ''; };
+    lboxX.addEventListener('click', closeLbox);
+    lbox.addEventListener('click', e => { if(e.target === lbox) closeLbox(); });
+
+    // ── ESC KEY ──
+    document.addEventListener('keydown', e => {
+        if(e.key === 'Escape'){ closeLbox(); closeMob(); }
+    });
+
+    // ── ACTIVE NAV ON SCROLL ──
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navAs = document.querySelectorAll('.nav-links a');
+    const spyObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if(e.isIntersecting){
+                navAs.forEach(a => a.classList.remove('active'));
+                const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+                if(active) active.classList.add('active');
             }
         });
-        
-        // Mobile menu simulation
-        console.log('%c✅ Anike Clothings Premium Landing Page Loaded Successfully!', 'color: #ff1493; font-size: 16px; font-weight: bold;');
-        
-        // Fake cart notification
-        function addToCart() {
-            const notif = document.createElement('div');
-            notif.style.position = 'fixed';
-            notif.style.bottom = '30px';
-            notif.style.right = '30px';
-            notif.style.background = '#ff1493';
-            notif.style.color = 'white';
-            notif.style.padding = '1rem 1.5rem';
-            notif.style.borderRadius = '12px';
-            notif.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
-            notif.innerHTML = '🎉 Added to cart!';
-            document.body.appendChild(notif);
-            
-            setTimeout(() => {
-                notif.style.transition = 'all 0.4s';
-                notif.style.opacity = '0';
-                notif.style.transform = 'translateY(20px)';
-                setTimeout(() => notif.remove(), 500);
-            }, 2200);
-        }
-        
-        // Keyboard shortcut hint
-        document.addEventListener('keydown', (e) => {
-            if (e.key === '/' && document.activeElement.tagName !== "INPUT") {
-                alert("💡 Try exploring our collections or contact us for custom designs!");
-            }
-        });
-    </script>
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(s => spyObs.observe(s));
+</script>
 </body>
 </html>
